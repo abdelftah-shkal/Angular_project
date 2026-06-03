@@ -1,0 +1,26 @@
+<div class="student-info-card">
+  <div class="student-info-card__banner">
+    <p>Selected profile</p>
+    <h2>{{ student()?.name }}</h2>
+  </div>
+
+  <div class="student-info-card__content">
+    <div class="student-info-card__row">
+      <span>ID</span>
+      <strong>#{{ student()?.id }}</strong>
+    </div>
+
+    <div class="student-info-card__row">
+      <span>Age</span>
+      <strong>{{ student()?.age }} years</strong>
+    </div>
+
+    <div class="student-info-card__summary">
+      <span>Profile summary</span>
+      <p>
+        {{ student()?.name }} is currently active in the roster. Open the edit card to refresh
+        the student record or browse the table to switch focus.
+      </p>
+    </div>
+  </div>
+</div>

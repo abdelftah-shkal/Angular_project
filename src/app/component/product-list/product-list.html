@@ -1,0 +1,75 @@
+<div class="p-4 md:p-8 bg-gray-50 min-h-screen">
+  <h1>Total Price: ${{ Total }}</h1>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">dfsggdg</h1>
+      <p class="text-gray-500 text-lg mt-2">Explore our premium collection</p>
+    </div>
+
+    <select name="category" id="" class="mb-6 p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 transition-all duration-200" [(ngModel)]="selectedCategoryId">
+      <option [ngValue]="0">All Categories</option>
+      <option *ngFor="let cat of categories" [ngValue]="cat.id">{{ cat.name }}</option>
+    </select>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <p-card
+        *ngFor="let product of products | filterProduct:selectedCategoryId"
+        styleClass="shadow-lg border border-gray-100 rounded-3xl overflow-hidden hover:shadow-xl transition-shadow duration-300 bg-white"
+      >
+        <ng-template pTemplate="header">
+          <div class="h-48 overflow-hidden bg-gray-100 relative">
+            <img [src]="product.imgUrl" [alt]="product.name" class="w-full h-full object-cover" />
+            <div *ngIf="product.quantity === 0" class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+              Out of Stock
+            </div>
+            <div *ngIf="product.quantity > 0" class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+              In Stock ({{ product.quantity }})
+            </div>
+          </div>
+        </ng-template>
+
+        <ng-template pTemplate="title">
+          <div class="text-xl font-bold text-gray-800">{{ product.name }}</div>
+        </ng-template>
+
+        <ng-template pTemplate="subtitle">
+          <div class="text-indigo-600 font-bold text-lg mt-1">${{ product.price }}</div>
+        </ng-template>
+
+        <p class="text-gray-600">High-quality product from category {{ product.catId }}. Perfect for your everyday needs.</p>
+
+        <ng-template pTemplate="footer">
+          <div class="flex gap-3 mt-4">
+            <input
+              type="number"
+              [name]="'qty_' + product.id"
+              [id]="'qty_' + product.id"
+              min="1"
+              [max]="product.quantity"
+              class="w-20 p-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 transition-all duration-200"
+              [ngModel]="getQuantity(product.id)"
+              (ngModelChange)="setQuantity(product.id, $event)"
+            />
+            <button
+              pButton
+              type="button"
+              label="Buy Now"
+              icon="pi pi-shopping-cart"
+              class="w-full bg-indigo-600 hover:bg-indigo-700 border-none p-3 rounded-xl font-semibold transition-all"
+              [disabled]="product.quantity === 0"
+              (click)="TotalPrice(product)"
+            ></button>
+          </div>
+        </ng-template>
+      </p-card>
+    </div>
+
+    <p
+      *ngIf="(products | filterProduct:selectedCategoryId).length === 0"
+      class="mt-6 text-center text-gray-500"
+    >
+      No products found for this category.
+    </p>
+  </div>
+</div>

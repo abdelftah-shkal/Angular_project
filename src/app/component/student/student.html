@@ -1,0 +1,85 @@
+<section class="student-shell">
+  <div class="student-shell__glow student-shell__glow--left"></div>
+  <div class="student-shell__glow student-shell__glow--right"></div>
+
+  <div class="student-shell__inner">
+    <div class="workspace-grid">
+      <aside class="workspace-grid__sidebar">
+        <app-student-add (studentAdded)="addStudent($event)"></app-student-add>
+      </aside>
+
+      <div class="workspace-grid__content">
+        <p-card styleClass="roster-card">
+          <ng-template pTemplate="title">
+            <div class="roster-card__header">
+              <div>
+                <p class="roster-card__eyebrow">Main roster</p>
+                <h2>Student directory</h2>
+              </div>
+              <span class="roster-card__badge">{{ students.length }} active</span>
+            </div>
+          </ng-template>
+
+          <div class="roster-table">
+            <p-table [value]="students" [tableStyle]="{'min-width': '42rem'}" [paginator]="true" [rows]="5" styleClass="p-datatable-lg">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Actions</th>
+                </tr>
+              </ng-template>
+
+              <ng-template pTemplate="body" let-student>
+                <tr>
+                  <td class="table-id">#{{ student.id }}</td>
+                  <td>
+                    <div class="student-name-cell">
+                      <div class="student-name-cell__avatar">
+                        {{ student.name.charAt(0).toUpperCase() }}
+                      </div>
+                      <div>
+                        <div class="student-name-cell__name">{{ student.name }}</div>
+                        <div class="student-name-cell__meta ">Roster profile</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="age-pill">{{ student.age }} years</span>
+                  </td>
+                  <td>
+                    <div class="table-actions">
+                      <button pButton type="button" icon="pi pi-eye" class="p-button-rounded p-button-text" (click)="studentdetails = student">Details</button>
+                      <button pButton type="button" icon="pi pi-pencil" class="p-button-rounded p-button-text" (click)="studentToUpdate = student">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+              </ng-template>
+
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="4">
+                    <div class="empty-state">
+                      <i class="pi pi-users"></i>
+                      <p>No students found yet. Add the first profile from the form on the left.</p>
+                    </div>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </p-card>
+
+        <div class="detail-grid">
+          @if(studentdetails) {
+            <app-student-details [student]="studentdetails"></app-student-details>
+          }
+          @if(studentToUpdate) {
+            <app-student-update [student]="studentToUpdate" (studentUpdated)="updateStudent($event)" (cancelUpdate)="studentToUpdate = null"></app-student-update>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

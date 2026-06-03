@@ -1,3 +1,44 @@
-/* You can add global styles to this file, and also import other style files */
-
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=DM+Serif+Display:ital@0;1&display=swap');
 @import 'tailwindcss';
+
+:root {
+  --bg: #f4efe7;
+  --bg-soft: #fbf8f2;
+  --surface: rgba(255, 250, 243, 0.82);
+  --surface-strong: #fffdf8;
+  --ink: #1d2433;
+  --muted: #6c7280;
+  --accent: #184c45;
+  --accent-strong: #103730;
+  --accent-soft: #d8e5df;
+  --warm: #d89b42;
+  --warm-soft: #f5e2c2;
+  --line: rgba(29, 36, 51, 0.1);
+  --shadow: 0 24px 70px rgba(61, 43, 18, 0.12);
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(216, 155, 66, 0.22), transparent 30%),
+    radial-gradient(circle at top right, rgba(24, 76, 69, 0.18), transparent 28%),
+    linear-gradient(180deg, #f8f2e8 0%, #f4efe7 45%, #efe6d8 100%);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+  background: transparent;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'DM Serif Display', serif;
+  letter-spacing: 0.01em;
+}
+
+* {
+  box-sizing: border-box;
+}

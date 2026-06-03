@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.student-panel__title p {
+  margin: 0 0 0.3rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.student-panel__title h2 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.student-panel__body {
+  display: grid;
+  gap: 1rem;
+}
+
+.student-panel__hint {
+  padding: 0.95rem 1rem;
+  border-radius: 1.2rem;
+  background: rgba(216, 229, 223, 0.6);
+  color: var(--accent-strong);
+  line-height: 1.6;
+}
+
+.student-form-field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.student-form-field label {
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+:host ::ng-deep .student-form-field .p-inputtext {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(29, 36, 51, 0.12);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: none;
+}
+
+:host ::ng-deep .student-form-field .p-inputtext:enabled:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(24, 76, 69, 0.12);
+}
+
+:host ::ng-deep .student-panel__button {
+  width: 100%;
+  justify-content: center;
+  padding: 0.95rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--accent), var(--accent-strong));
+  color: #fffaf4;
+  font-weight: 800;
+  box-shadow: 0 18px 35px rgba(16, 55, 48, 0.24);
+}
+
+:host ::ng-deep .student-panel__button:not(:disabled):hover {
+  filter: brightness(1.05);
+}

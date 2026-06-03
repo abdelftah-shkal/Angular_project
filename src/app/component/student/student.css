@@ -1,0 +1,293 @@
+:host {
+  display: block;
+}
+
+.student-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 2rem 1rem 3rem;
+}
+
+.student-shell__inner {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.student-shell__glow {
+  position: absolute;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 999px;
+  filter: blur(18px);
+  opacity: 0.7;
+}
+
+.student-shell__glow--left {
+  top: 2rem;
+  left: -8rem;
+  background: rgba(216, 155, 66, 0.24);
+}
+
+.student-shell__glow--right {
+  right: -8rem;
+  bottom: 6rem;
+  background: rgba(24, 76, 69, 0.2);
+}
+
+.hero-panel {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: linear-gradient(145deg, rgba(255, 252, 247, 0.92), rgba(248, 241, 229, 0.88));
+  box-shadow: var(--shadow);
+}
+
+.hero-copy__eyebrow,
+.roster-card__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.hero-copy h1,
+.roster-card__header h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+.hero-copy__lead {
+  width: min(38rem, 100%);
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.hero-stats {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: 1.4rem;
+  border: 1px solid rgba(24, 76, 69, 0.09);
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(8px);
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 1.7rem;
+  color: var(--ink);
+}
+
+.stat-card__label {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-card--feature {
+  background: linear-gradient(160deg, rgba(24, 76, 69, 0.92), rgba(16, 55, 48, 0.96));
+}
+
+.stat-card--feature .stat-card__label,
+.stat-card--feature strong {
+  color: #f7f1e7;
+}
+
+.workspace-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: start;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+}
+
+.workspace-grid__content,
+.workspace-grid__sidebar {
+  min-width: 0;
+}
+
+:host ::ng-deep .roster-card,
+:host ::ng-deep .student-panel,
+:host ::ng-deep .student-info-card,
+:host ::ng-deep .student-edit-card {
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.roster-card__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.roster-card__header h2 {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.roster-card__badge {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.roster-table {
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(24, 76, 69, 0.08);
+}
+
+:host ::ng-deep .roster-table .p-datatable-table-container {
+  background: rgba(255, 255, 255, 0.56);
+}
+
+:host ::ng-deep .roster-table th {
+  padding: 1rem 1.2rem;
+  background: #f8f3ea;
+  color: var(--accent-strong);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(24, 76, 69, 0.08);
+}
+
+:host ::ng-deep .roster-table td {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(29, 36, 51, 0.06);
+  color: var(--ink);
+}
+
+:host ::ng-deep .roster-table tr:last-child td {
+  border-bottom: 0;
+}
+
+:host ::ng-deep .roster-table tbody tr {
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+:host ::ng-deep .roster-table tbody tr:hover {
+  background: rgba(216, 229, 223, 0.4);
+}
+
+.table-id {
+  font-weight: 800;
+  color: var(--accent-strong);
+}
+
+.student-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.student-name-cell__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--accent), var(--accent-strong));
+  color: #fff8ef;
+  font-weight: 800;
+}
+
+.student-name-cell__name {
+  font-weight: 800;
+}
+
+.student-name-cell__meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.age-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--warm-soft);
+  color: #8a5818;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+:host ::ng-deep .table-actions .p-button {
+  color: var(--accent-strong);
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  gap: 0.9rem;
+  padding: 3rem 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state i {
+  font-size: 2rem;
+  color: var(--warm);
+}
+
+.detail-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .workspace-grid,
+  .detail-grid,
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .student-shell {
+    padding-inline: 0.8rem;
+  }
+
+  .hero-panel {
+    padding: 1.2rem;
+    border-radius: 1.5rem;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.4rem;
+  }
+}

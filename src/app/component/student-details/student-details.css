@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.student-info-card__banner {
+  padding: 1.35rem 1.5rem;
+  background: linear-gradient(155deg, rgba(24, 76, 69, 0.95), rgba(16, 55, 48, 1));
+  color: #fff7ef;
+}
+
+.student-info-card__banner p,
+.student-info-card__summary span,
+.student-info-card__row span {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.student-info-card__banner h2 {
+  margin: 0.4rem 0 0;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.student-info-card__content {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.student-info-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(29, 36, 51, 0.08);
+}
+
+.student-info-card__row strong {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.student-info-card__summary {
+  padding: 1rem;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.student-info-card__summary p {
+  margin: 0.65rem 0 0;
+  line-height: 1.7;
+  color: var(--muted);
+}

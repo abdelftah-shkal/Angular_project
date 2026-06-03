@@ -1,0 +1,27 @@
+<div class="student-edit-card">
+  <div class="student-edit-card__banner">
+    <p>Editing mode</p>
+    <h2>Update student</h2>
+  </div>
+
+  <div class="student-edit-card__content">
+    @if (student(); as s) {
+      <div class="student-form-field">
+        <label>Name</label>
+        <input pInputText #nameInput [value]="s.name" />
+      </div>
+
+      <div class="student-form-field">
+        <label>Age</label>
+        <input pInputText #ageInput type="number" [value]="s.age" />
+      </div>
+
+      <div class="student-edit-card__actions">
+        <button pButton type="button" class="p-button-rounded p-button-text" (click)="cancel()">Cancel</button>
+        <button pButton type="button" class="p-button-rounded student-edit-card__save" (click)="save(nameInput.value, ageInput.value)">Save</button>
+      </div>
+    } @else {
+      <p class="student-edit-card__empty">Select a student to edit.</p>
+    }
+  </div>
+</div>

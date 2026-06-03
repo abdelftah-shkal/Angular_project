@@ -1,0 +1,37 @@
+<p-card styleClass="student-panel">
+  <ng-template pTemplate="title">
+    <div class="student-panel__title">
+      <p>Quick intake</p>
+      <h2>Add a new student</h2>
+    </div>
+  </ng-template>
+
+  <div class="student-panel__body">
+    <div class="student-panel__hint">
+      Keep the roster fresh by capturing a student ID, display name, and age in one step.
+    </div>
+
+    <div class="student-form-field">
+      <label for="id">Student ID</label>
+      <input pInputText id="id" pKeyFilter="int" [ngModel]="newStudent.id" (ngModelChange)="newStudent.id = $any($event)" placeholder="e.g. 101" class="text-back" />
+    </div>
+
+    <div class="student-form-field">
+      <label for="name">Name</label>
+      <input pInputText id="name" pKeyFilter="alpha" [ngModel]="newStudent.name" (ngModelChange)="newStudent.name = $any($event)" placeholder="e.g. John Doe" />
+    </div>
+
+    <div class="student-form-field">
+      <label for="age">Age</label>
+      <input pInputText id="age" pKeyFilter="int" [ngModel]="newStudent.age" (ngModelChange)="newStudent.age = $any($event)" placeholder="e.g. 21" />
+    </div>
+
+    <p-button
+      label="Add Student"
+      icon="pi pi-user-plus"
+      (onClick)="addStudent()"
+      [disabled]="!newStudent.id || !newStudent.name || !newStudent.age"
+      styleClass="student-panel__button">
+    </p-button>
+  </div>
+</p-card>
